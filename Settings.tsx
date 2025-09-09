@@ -17,7 +17,7 @@ import {
   ALERT_TYPE,
 } from "react-native-alert-notification";
 
-const PUBLIC_URL = "https://66f9974793af.ngrok-free.app";
+const PUBLIC_URL = "https://f9fee68a9a86.ngrok-free.app";
 
 // Task type
 type TaskType = {

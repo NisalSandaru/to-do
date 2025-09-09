@@ -18,7 +18,7 @@ import {
   Toast,
 } from "react-native-alert-notification";
 
-const PUBLIC_URL = "https://66f9974793af.ngrok-free.app";
+const PUBLIC_URL = "https://f9fee68a9a86.ngrok-free.app";
 
 export default function SignInScreen() {
   const navigation = useNavigation<any>();
@@ -54,7 +54,7 @@ export default function SignInScreen() {
           <View style={styles.logoContainer}>
             <Image
               style={styles.logo}
-              source={require("./assets/favicon.png")}
+              source={require("./assets/todologo.png")}
             />
             <Text style={styles.title}>Sign In</Text>
           </View>
@@ -128,7 +128,7 @@ export default function SignInScreen() {
               <Text style={styles.btnText}>Sign In</Text>
             </Pressable>
 
-            <Pressable style={styles.secondaryButton}>
+            <Pressable style={styles.secondaryButton} onPress={() => navigation.replace("Signup")}>
               <Text style={styles.secondaryBtnText}>Create Account</Text>
             </Pressable>
           </View>

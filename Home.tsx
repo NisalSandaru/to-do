@@ -16,6 +16,7 @@ import {
   SafeAreaView,
   Keyboard,
   Animated,
+  Image,
 } from "react-native";
 import {
   AlertNotificationRoot,
@@ -24,7 +25,7 @@ import {
 } from "react-native-alert-notification";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 
-const PUBLIC_URL = "https://66f9974793af.ngrok-free.app";
+const PUBLIC_URL = "https://f9fee68a9a86.ngrok-free.app";
 
 export default function HomeScreen() {
   const navigation = useNavigation<any>();
@@ -39,7 +40,7 @@ export default function HomeScreen() {
   const [keyboardHeight] = useState(new Animated.Value(0));
   const flatListRef = useRef<FlatList>(null);
 
-  // Keyboard listeners
+  
 
   useFocusEffect(
     useCallback(() => {
@@ -360,6 +361,10 @@ export default function HomeScreen() {
         >
           <View style={styles.container}>
             <View style={styles.header}>
+              <Image
+                            style={styles.logo}
+                            source={require("./assets/todologo.png")}
+                          />
               <Text style={styles.title}>My Tasks</Text>
               <Pressable
                 style={styles.settingsBtn}
@@ -492,11 +497,17 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
+  logo: {
+    width: 50,
+    height: 50,
+    resizeMode: "contain",
+  },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: 20,
+    paddingTop: 20,
   },
   settingsBtn: {
     padding: 6,

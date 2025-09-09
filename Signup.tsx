@@ -22,11 +22,13 @@ import {
   Dialog,
   Toast,
 } from "react-native-alert-notification";
+import { useNavigation } from "@react-navigation/native";
 
-const PUBLIC_URL = "https://cbf405408672.ngrok-free.app";
+const PUBLIC_URL = "https://f9fee68a9a86.ngrok-free.app";
 
 export default function SignUpScreen() {
 
+  const navigation = useNavigation<any>();
   const [getFullName, setFullName] = useState("");
   const [getUserName, setUserName] = useState("");
   const [getEmail, setEmail] = useState("");
@@ -35,7 +37,7 @@ export default function SignUpScreen() {
 
   useEffect(() => {}, []);
 
-  const cities = ["Colombo", "Kandy", "Anuradhapura", "Gampaha", "Mathara"];
+
 
   
   return (
@@ -53,7 +55,7 @@ export default function SignUpScreen() {
             <View style={styles.logoContainer}>
               <Image
                 style={styles.logo}
-                source={require("./assets/favicon.png")}
+                source={require("./assets/todologo.png")}
               />
               <View style={styles.header}>
                 <Text style={styles.title}>Create Account</Text>
@@ -134,7 +136,7 @@ export default function SignUpScreen() {
               </View>
 
               <View style={styles.buttonContainer}>
-                <Pressable style={styles.backButton}>
+                <Pressable style={styles.backButton} onPress={() => {navigation.replace("Signin")}}>
                   <Text style={styles.backButtonText}>Sign In</Text>
                 </Pressable>
 

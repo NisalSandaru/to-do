@@ -2,18 +2,23 @@ import React from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-// Import your screens
 import SigninScreen from "./Signin";
 import SignupScreen from "./Signup";
 import HomeScreen from "./Home";
 import SettingsScreen from "./Settings";
+import SplashScreen from "./SplashScreen";
 
 const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="Signin">
+      <Stack.Navigator initialRouteName="Splash">
+        <Stack.Screen
+          name="Splash"
+          component={SplashScreen}
+          options={{ headerShown: false }}
+        />
         <Stack.Screen
           name="Signin"
           component={SigninScreen}
